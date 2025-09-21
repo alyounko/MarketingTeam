@@ -1,0 +1,441 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>فريق التسويق رقمي</title>
+    <link href="https://fonts.googleapis.comcom/css2?family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+    <style>
+        :root {
+            --bg: #faf8f5; /* Warmer Background */
+            --card: #ffffff;
+            --txt: #2a2a2a; /* Slightly softer black */
+            --muted: #6c757d;
+            --acc: #7c5cff;
+            --acc-2: #22c55e;
+            --border: #e8e4de; /* Warmer Border */
+            --radius: 18px;
+            --radius-lg: 26px;
+            --shadow: 0 8px 30px rgba(0, 0, 0, .06);
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        html,
+        body {
+            height: 100%;
+        }
+
+        body {
+            margin: 0;
+            background-color: var(--bg);
+            color: var(--txt);
+            font-family: 'Tajawal', system-ui, -apple-system, sans-serif;
+        }
+
+        a {
+            color: inherit;
+            text-decoration: none;
+        }
+
+        .container {
+            max-width: 1140px;
+            margin: 0 auto;
+            padding: 24px;
+        }
+
+        /* Header */
+        .header {
+            position: sticky;
+            top: 0;
+            z-index: 50;
+            background: rgba(250, 248, 245, .85); /* Warmer transparent BG */
+            backdrop-filter: saturate(140%) blur(8px);
+            border-bottom: 1px solid var(--border);
+        }
+
+        .nav {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 16px;
+            padding-block: 16px;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-weight: 800;
+            font-size: 20px;
+        }
+
+        .brand i {
+            color: var(--acc);
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            padding: 12px 22px;
+            border-radius: 14px;
+            border: 1px solid var(--border);
+            background-color: var(--card);
+            color: var(--txt);
+            font-weight: 700;
+            cursor: pointer;
+            transition: .25s;
+            white-space: nowrap;
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 18px rgba(0, 0, 0, .08);
+        }
+
+        .btn.primary {
+            background: linear-gradient(135deg, var(--acc), #5a3bff);
+            border-color: transparent;
+            color: #fff;
+        }
+
+        /* Hero */
+        .hero {
+            text-align: center;
+            padding: 80px 0;
+        }
+
+        .badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 8px 16px;
+            border-radius: 999px;
+            background: rgba(124, 92, 255, .1);
+            border: 1px solid rgba(124, 92, 255, .2);
+            color: var(--acc);
+            font-weight: 700;
+        }
+
+        .h1 {
+            font-size: clamp(34px, 5vw, 58px);
+            line-height: 1.2;
+            margin: 18px 0 16px;
+            font-weight: 800;
+        }
+
+        .h1 span {
+            background: linear-gradient(135deg, var(--acc), #4d2bde);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+
+        .sub {
+            color: var(--muted);
+            font-size: 20px;
+            max-width: 750px;
+            margin: 0 auto 28px;
+            line-height: 1.7;
+        }
+        
+        .hero-actions a {
+            font-size: 16px;
+        }
+
+        /* General Section Styling */
+        .section {
+            padding: 64px 0;
+        }
+
+        .section .hd {
+            text-align: center;
+            margin-bottom: 32px;
+        }
+
+        .title {
+            font-size: 36px;
+            font-weight: 800;
+            margin: 0;
+        }
+
+        .kicker {
+            color: var(--muted);
+            font-weight: 500;
+            margin-bottom: 8px;
+        }
+
+        .check {
+            color: var(--acc-2);
+        }
+
+        /* Services */
+        .services-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 24px;
+        }
+
+        .service-card {
+            padding: 28px;
+            border-radius: var(--radius-lg);
+            background-color: var(--card);
+            border: 1px solid var(--border);
+            box-shadow: var(--shadow);
+        }
+
+        .service-card h3 {
+            font-size: 24px;
+            margin-top: 0;
+            margin-bottom: 12px;
+        }
+        
+        .service-card > p {
+            color: var(--muted);
+            line-height: 1.6;
+            min-height: 90px;
+        }
+
+        .service-card ul {
+            list-style: none;
+            margin: 20px 0 0;
+            padding: 0;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .service-card ul li {
+            display: flex;
+            align-items: center;
+            font-weight: 500;
+        }
+
+        .service-card ul li i {
+            margin-inline-end: 10px;
+            font-size: 18px;
+        }
+
+        /* Process + FAQ */
+        .steps {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 18px;
+            text-align: center;
+        }
+
+        .step {
+            padding: 24px;
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            background: var(--card);
+        }
+        
+        .step b {
+            font-size: 20px;
+        }
+        
+        .step p {
+            margin: 8px 0 0;
+            color: var(--muted);
+        }
+        
+        .faq-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 18px;
+        }
+
+        .qa {
+            padding: 22px;
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            background: var(--card);
+        }
+        
+        .qa b {
+            font-size: 18px;
+        }
+        
+        .qa p {
+            margin: 6px 0 0;
+            color: var(--muted);
+            line-height: 1.6;
+        }
+
+        /* Contact & Footer */
+        .contact-card {
+            padding: 40px;
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 24px;
+            justify-content: space-between;
+            background-color: var(--card);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-lg);
+            box-shadow: var(--shadow);
+        }
+        
+        .contact-card h3 {
+            font-size: 26px;
+        }
+        
+        .contact-card p {
+            max-width: 500px;
+        }
+
+        footer {
+            margin: 64px 0 24px;
+            border-top: 1px solid var(--border);
+            padding-top: 24px;
+            color: var(--muted);
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 14px;
+        }
+
+        /* Responsive */
+        @media(max-width:1024px) {
+            .services-grid, .steps, .faq-grid {
+                grid-template-columns: 1fr;
+            }
+            .service-card > p {
+                min-height: unset;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <header class="header">
+        <div class="container">
+            <nav class="nav">
+                <a href="#" class="brand"><i class="fa-solid fa-sparkles"></i><span>فريق التسويق الرقمي — اليمن</span></a>
+                <a class="btn primary" href="https://wa.me/967771400273" target="_blank" rel="noopener">
+                    <i class="fa-brands fa-whatsapp"></i><span>احجز استشارة</span>
+                </a>
+            </nav>
+        </div>
+    </header>
+    <main>
+        <section class="hero container">
+            <div>
+                <span class="badge">تسويق رقمي وإدارة حسابات </span>
+                <h1 class="h1">نصنع <span>حضوركم الرقمي </span> عبر محتوى احترافي وإعلانات ذكية.</h1>
+                <p class="sub">من ميتا وسناب شات إلى تيك توك، نقدم باقات واضحة، ومحتوى عربي مبتكر، ونتائج حقيقية تعزز من نموكم.</p>
+                <div class="hero-actions">
+                    <a class="btn primary" href="#contact"><i class="fa-solid fa-star"></i><span>ابدأ الآن</span></a>
+                    <a class="btn" href="#services"><i class="fa-solid fa-screwdriver-wrench"></i><span>اعرف المزيد عن خدماتنا</span></a>
+                </div>
+            </div>
+        </section>
+
+        <section class="section container" id="services">
+            <div class="hd">
+                <div class="kicker">ماذا نقدم؟</div>
+                <h2 class="title">الخدمات الأساسية لنموكم الرقمي</h2>
+            </div>
+
+            <div class="services-grid">
+                <div class="service-card">
+                    <h3><i class="fa-solid fa-bolt" style="color: var(--acc)"></i> التسويق المدفوع</h3>
+                    <p>نصمم ونطلق حملات إعلانية مدفوعة تصل لجمهوركم المستهدف بدقة، لزيادة الوعي، التفاعل، وتحقيق الأهداف.</p>
+                    <ul>
+                        <li><i class="fa-solid fa-check check"></i> إعلانات ميتا (فيسبوك وإنستجرام)</li>
+                        <li><i class="fa-solid fa-check check"></i> إعلانات سناب شات</li>
+                        <li><i class="fa-solid fa-check check"></i> إعلانات تيك توك</li>
+                        <li><i class="fa-solid fa-check check"></i> إعادة استهداف الزوار والمتفاعلين</li>
+                        <li><i class="fa-solid fa-check check"></i> استهداف جغرافي دقيق للمدن والأحياء</li>
+                    </ul>
+                </div>
+
+                <div class="service-card">
+                    <h3><i class="fa-solid fa-leaf" style="color: var(--acc-2)"></i>(organic marketing) التسويق الغير مدفوع</h3>
+                    <p>نصنع محتوى جذاب يحب الجمهور حفظه ومشاركته، وندير حساباتكم بشكل احترافي لضمان نمو متسق ومستمر.</p>
+                    <ul>
+                        <li><i class="fa-solid fa-check check"></i> صناعة المحتوى (تصوير وتصميم)</li>
+                        <li><i class="fa-solid fa-check check"></i> إنتاج فيديوهات الريلز القصيرة</li>
+                        <li><i class="fa-solid fa-check check"></i> تصميم هوية بصرية متكاملة</li>
+                        <li><i class="fa-solid fa-check check"></i> إدارة الحسابات والرد على الجمهور</li>
+                        <li><i class="fa-solid fa-check check"></i> حملات موسمية مبتكرة</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <section class="section container" id="process">
+            <div class="hd">
+                <div class="kicker">طريقتنا في العمل</div>
+                <h2 class="title">المنهجية</h2>
+            </div>
+            <div class="steps">
+                <div class="step">
+                    <b>1) تدقيق</b>
+                    <p>مراجعة الحساب والمحتوى + خريطة السوق والجمهور.</p>
+                </div>
+                <div class="step">
+                    <b>2) استراتيجية</b>
+                    <p>هيكلة العروض، محاور المحتوى، وخطة الاستهداف.</p>
+                </div>
+                <div class="step">
+                    <b>3) إطلاق</b>
+                    <p>إنتاج المحتوى الإبداعي، التتبع، وتشغيل الحملات.</p>
+                </div>
+                <div class="step">
+                    <b>4) تحسين</b>
+                    <p>تحليلات أسبوعية، تطوير الحملات، واختبارات جديدة.</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="section container" id="faq">
+            <div class="hd">
+                <div class="kicker">معلومات مهمة</div>
+                <h2 class="title">الأسئلة الشائعة</h2>
+            </div>
+            <div class="faq-grid">
+                <div class="qa">
+                    <b>ماهي اسعار خدماتكم؟  </b>
+                    <p>الاسعار تختلف بين مشروع واخر بين حجم المشروع والتسويق المطلوب وامكانية تطبيقها,لذالك يتم تحديد ذلك بعد مقابلة وتحليل العميل</p>
+                </div>
+               
+                
+                <div class="qa">
+                    <b>هل توفرون التصوير في الموقع؟</b>
+                    <p>نعم، نوفر جلسات تصوير داخل المدن الرئيسية في اليمن، وندير التصوير عن بعد للمناطق الأخرى.</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="section container" id="contact">
+            <div class="contact-card">
+                <div>
+                    <div class="kicker">هل أنتم جاهزون للنمو؟</div>
+                    <h3 style="margin:6px 0 8px">تدقيق مجاني وخطة مخصّصة</h3>
+                    <p class="sub" style="margin: 0; font-size: 18px;">أرسلوا لنا حسابكم والمدينة التي تستهدفونها، وسنرد عليكم بسرعة لحجز موعد اتصال لفهم وتحليل احتياكم.</p>
+                </div>
+                <div style="display:flex; gap:10px; flex-wrap:wrap">
+                    <a class="btn primary" href="https://wa.me/967771400273" target="_blank" rel="noopener">
+                        <i class="fa-brands fa-whatsapp"></i><span>تواصل واتساب</span>
+                    </a>
+                 
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="container">
+        <span>© 2025 فريق التسويق الرقمي — اليمن</span>
+        <span>شركاؤكم في النجاح الرقمي</span>
+    </footer>
+</body>
+</html>
